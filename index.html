@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda & Heladería — Sistema de Gestión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">✦</span>
+        <div>
+          <div class="brand-title">Dulcynea</div>
+          <div class="brand-sub">Sistema de Gestión</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Heladería</div>
+        <a class="nav-item active" data-page="helados-ventas" onclick="navigate('helados-ventas')">
+          <span class="nav-icon">🍦</span> Registrar Venta
+        </a>
+
+        <div class="nav-section-label">Dulcería & Miscelánea</div>
+        <a class="nav-item" data-page="dulceria-inventario" onclick="navigate('dulceria-inventario')">
+          <span class="nav-icon">📦</span> Inventario
+        </a>
+        <a class="nav-item" data-page="dulceria-ventas" onclick="navigate('dulceria-ventas')">
+          <span class="nav-icon">🛒</span> Registrar Venta
+        </a>
+
+        <div class="nav-section-label">Reportes</div>
+        <a class="nav-item" data-page="reporte-diario" onclick="navigate('reporte-diario')">
+          <span class="nav-icon">📄</span> Reporte Diario
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-date" id="sidebar-date"></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div id="page-container"></div>
+    </main>
+  </div>
+
+  <!-- Firebase compat: mantiene esta app funcionando con scripts globales -->
+  <script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+  "apiKey": "AIzaSyCvH0wvGFHesRDOt58yd8B4g7MHmFYuku4",
+  "authDomain": "heladeria-aacb2.firebaseapp.com",
+  "projectId": "heladeria-aacb2",
+  "storageBucket": "heladeria-aacb2.firebasestorage.app",
+  "messagingSenderId": "628006450975",
+  "appId": "1:628006450975:web:129bfa445f05e4b2b9a22a",
+  "measurementId": "G-SQ3B6QPRGT"
+};
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+  </script>
+
+  <!-- Scripts de la app -->
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="modules/helados.js"></script>
+  <script src="modules/inventario.js"></script>
+  <script src="modules/dulceria-ventas.js"></script>
+  <script src="modules/reporte.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
